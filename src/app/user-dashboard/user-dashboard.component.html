@@ -1,0 +1,118 @@
+@for (report of reports; track report) {
+<div>
+    <h3>{{report.date.toDateString()}}</h3>
+
+    <strong>Yesterday:</strong>
+    <ul>
+        @for (yesterday of report.yesterday; track yesterday) {
+            @if (yesterday.jira) {
+                <li>{{ yesterday.item }} | 
+                    @if (yesterday.jira.split('/').pop()===yesterday.jira) {
+                        {{yesterday.jira}}
+                    } @else {
+                        <a href="{{ yesterday.jira }}" target="_blank">
+                            {{ yesterday.jira.split('/').pop() }}
+                        </a>
+                    }
+                </li>
+            } @else {
+                <li>{{ yesterday.item }}</li>
+            }
+        }
+    </ul>
+
+    <strong>Today:</strong>
+    <ul>
+        @for (today of report.today; track today) {
+            @if (today.jira) {
+                <li>{{ today.item }} |
+                    @if (today.jira.split('/').pop()===today.jira) {
+                        {{today.jira}}
+                    } @else {
+                        <a href="{{ today.jira }}" target="_blank">
+                            {{ today.jira.split('/').pop() }}
+                        </a>
+                    }
+                </li>
+            } @else {
+                <li>{{ today.item }}</li>
+            }
+        }
+    </ul>
+
+    @if (report.blockers.length === 0) {
+        <strong>Blockers: </strong>none.
+    } @else {
+        <strong>Blockers:</strong>
+        <ul>
+            @for (blocker of report.blockers; track blocker) {
+                @if (blocker.jira) {
+                    <li>{{ blocker.item }} |
+                    @if (blocker.jira.split('/').pop()===blocker.jira) {
+                        {{blocker.jira}}
+                    } @else {
+                        <a href="{{ blocker.jira }}" target="_blank">
+                            {{ blocker.jira.split('/').pop() }}
+                        </a>
+                    }
+                    </li>
+                } @else {
+                    <li>{{ blocker.item }}</li>
+                }
+            }
+        </ul>
+    }
+
+</div>
+}
+
+<form [formGroup]="form" (ngSubmit)="submitForm()">
+    <div class="section">
+        <h3>Yesterday</h3>
+        <div formArrayName="yesterday">
+            @for (ctrl of yesterday.controls; track ctrl; let i =$index) {
+            <div [formGroupName]="i" class="pair">
+                <input formControlName="item" placeholder="What did you do yesterday?"  
+                    (focus)="inputFocused[i]=true"
+                    (blur)="setBlur(i)"
+                />
+                @if (ytdtd.length > 0) {
+                    <ul [ngStyle]="{ display: inputFocused[i] && ytdtd.length > 0 ? 'block' : 'none' }">
+                    @for (td of ytdtd; track td) {
+                        <li (click)="selectSuggestion(td, i)">{{td.item}} | {{td.jira.split('/').pop()}}</li>
+                    }
+                    </ul>
+                }
+                <input formControlName="jira" placeholder="{{jiraMessage}}" />
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Today</h3>
+        <div formArrayName="today">
+            @for (ctrl of today.controls; track ctrl; let i =$index) {
+            <div [formGroupName]="i" class="pair">
+                <input formControlName="item" placeholder="What did you do yesterday?" />
+                <input formControlName="jira" placeholder="{{jiraMessage}}" />
+            </div>
+            }
+        </div>
+    </div>
+
+    <div class="section">
+        <h3>Blockers</h3>
+        <div formArrayName="blockers">
+            @for (ctrl of blockers.controls; track ctrl; let i =$index) {
+            <div [formGroupName]="i" class="pair">
+                <input formControlName="item" placeholder="What did you do yesterday?" />
+                <input formControlName="jira" placeholder="{{jiraMessage}}" />
+            </div>
+            }
+        </div>
+    </div>
+
+    <button type="submit">Submit Check-In Report</button>
+
+</form>

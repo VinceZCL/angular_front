@@ -1,0 +1,65 @@
+.section {
+  margin-bottom: 2rem;
+}
+
+input {
+  width: 50%;
+  padding: 8px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+h3 {
+    font-weight: bold;
+    font-family: "Comic Sans Ms";
+}
+
+.pair {
+    display: flex;
+    gap: 12px; /* Space between inputs */
+    margin-bottom: 8px;
+    position: relative;
+}
+
+.pair input {
+    padding: 8px;
+    font-size: 14px;
+}
+
+.pair input[formControlName="item"] {
+    flex: 6;
+}
+
+.pair input[formControlName="jira"] {
+    flex: 4;
+}
+
+/* Suggestion dropdown */
+.pair ul {
+  position: absolute;
+  top: 100%;
+  width: 50%;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  margin-top: 2px;
+  list-style: none;
+  padding: 4px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+/* Individual suggestion item */
+.pair ul li {
+  padding: 6px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Hover effect */
+.pair ul li:hover {
+  background-color: #f0f0f0;
+}
