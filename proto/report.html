@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Daily Standup</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2c3e50;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-left button,
+    .nav-right button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .nav-left button:hover,
+    .nav-right button:hover {
+      background-color: #34495e;
+      border-radius: 5px;
+    }
+
+    /* Section styles */
+    .section {
+      margin: 30px auto;
+      max-width: 800px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .section h2 {
+      margin-bottom: 15px;
+      color: #2c3e50;
+    }
+
+    .input-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .input-row input[type="text"] {
+      width: 48%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .input-row input[type="text"]:focus {
+      outline: none;
+      border-color: #3498db;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button>Home</button>
+      <button>Teams</button>
+      <button>Profile</button>
+    </div>
+    <div class="nav-right">
+      <button>Logout</button>
+    </div>
+  </nav>
+
+  <!-- Section: Yesterday -->
+  <div class="section">
+    <h2>Yesterday</h2>
+    <div class="input-row">
+      <input type="text" placeholder="What did you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="What did you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="What did you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+  </div>
+
+  <!-- Section: Today -->
+  <div class="section">
+    <h2>Today</h2>
+    <div class="input-row">
+      <input type="text" placeholder="What will you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="What will you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="What will you work on?" />
+      <input type="text" placeholder="Jira Ticket Link" />
+    </div>
+  </div>
+
+  <!-- Section: Blockers -->
+  <div class="section">
+    <h2>Blockers</h2>
+    <div class="input-row">
+      <input type="text" placeholder="Any blockers?" />
+      <input type="text" placeholder="Jira Ticket Link (optional)" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="Any blockers?" />
+      <input type="text" placeholder="Jira Ticket Link (optional)" />
+    </div>
+    <div class="input-row">
+      <input type="text" placeholder="Any blockers?" />
+      <input type="text" placeholder="Jira Ticket Link (optional)" />
+    </div>
+  </div>
+
+</body>
+</html>

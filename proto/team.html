@@ -1,0 +1,216 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Team Monitoring</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+    }
+
+    /* Navbar styles */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #2c3e50;
+      padding: 10px 20px;
+      color: white;
+    }
+
+    .nav-left,
+    .nav-right {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-left button,
+    .nav-right button {
+      background: none;
+      border: none;
+      color: white;
+      padding: 10px 15px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .nav-left button:hover,
+    .nav-right button:hover {
+      background-color: #34495e;
+      border-radius: 5px;
+    }
+
+    /* Monitoring layout */
+    .team-monitoring {
+      max-width: 1200px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .report-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      padding: 20px;
+    }
+
+    .report-card h3 {
+      margin-top: 0;
+      color: #2c3e50;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+    }
+
+    .report-section {
+      margin-bottom: 20px;
+    }
+
+    .report-section h4 {
+      margin: 10px 0;
+      color: #34495e;
+    }
+
+    .report-item {
+      background-color: #ecf0f1;
+      padding: 10px;
+      border-radius: 5px;
+      margin-bottom: 8px;
+    }
+
+    .report-item a {
+      display: block;
+      font-size: 14px;
+      color: #2980b9;
+      text-decoration: none;
+      margin-top: 4px;
+    }
+
+    .report-item a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <button>Home</button>
+      <button>Teams</button>
+      <button>Profile</button>
+    </div>
+    <div class="nav-right">
+      <button>Logout</button>
+    </div>
+  </nav>
+
+  <!-- Team Monitoring Section -->
+  <div class="team-monitoring">
+
+    <!-- Team Member 1 -->
+    <div class="report-card">
+      <h3>Alice Johnson</h3>
+
+      <div class="report-section">
+        <h4>Yesterday</h4>
+        <div class="report-item">
+          Finished frontend layout<br>
+          <a href="#">JIRA-123: Layout Implementation</a>
+        </div>
+        <div class="report-item">
+          Fixed navbar responsiveness<br>
+          <a href="#">JIRA-124: Responsive Fix</a>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Today</h4>
+        <div class="report-item">
+          Integrate API with frontend<br>
+          <a href="#">JIRA-130: API Integration</a>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Blockers</h4>
+        <div class="report-item">
+          Waiting for backend endpoint access<br>
+          <a href="#">JIRA-132: Endpoint Access</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Member 2 -->
+    <div class="report-card">
+      <h3>Bob Lee</h3>
+
+      <div class="report-section">
+        <h4>Yesterday</h4>
+        <div class="report-item">
+          Setup unit testing<br>
+          <a href="#">JIRA-210: Unit Test Setup</a>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Today</h4>
+        <div class="report-item">
+          Write tests for auth service<br>
+          <a href="#">JIRA-215: Auth Test</a>
+        </div>
+        <div class="report-item">
+          Review PRs<br>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Blockers</h4>
+        <div class="report-item">
+          None
+        </div>
+      </div>
+    </div>
+
+    <!-- Team Member 3 -->
+    <div class="report-card">
+      <h3>Charlie Kim</h3>
+
+      <div class="report-section">
+        <h4>Yesterday</h4>
+        <div class="report-item">
+          Completed DB schema draft<br>
+          <a href="#">JIRA-301: Schema Design</a>
+        </div>
+        <div class="report-item">
+          Synced with product team<br>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Today</h4>
+        <div class="report-item">
+          Begin backend development<br>
+          <a href="#">JIRA-310: Backend Setup</a>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <h4>Blockers</h4>
+        <div class="report-item">
+          Delayed cloud access<br>
+          <a href="#">JIRA-320: Cloud Setup Delay</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
